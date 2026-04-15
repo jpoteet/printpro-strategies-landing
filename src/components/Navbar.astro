@@ -1,0 +1,77 @@
+---
+---
+
+<nav class="fixed top-0 left-0 right-0 z-50 bg-surface-50/80 dark:bg-charcoal-950/80 backdrop-blur-lg border-b border-charcoal-200/40 dark:border-charcoal-700/40 transition-colors duration-300">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16">
+      <a href="#" class="flex items-center gap-2">
+        <div class="w-8 h-8 bg-brand-600 rounded-lg flex items-center justify-center">
+          <svg class="w-5 h-5 text-charcoal-50" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+          </svg>
+        </div>
+        <span class="text-lg font-bold text-charcoal-800 dark:text-charcoal-100">PrintPro <span class="text-brand-500">Strategies</span></span>
+      </a>
+
+      <div class="hidden md:flex items-center gap-8">
+        <a href="#tools" class="text-sm font-medium text-charcoal-600 dark:text-charcoal-300 hover:text-brand-500 transition-colors">Tools</a>
+        <a href="#community" class="text-sm font-medium text-charcoal-600 dark:text-charcoal-300 hover:text-brand-500 transition-colors">Community</a>
+        <a href="#education" class="text-sm font-medium text-charcoal-600 dark:text-charcoal-300 hover:text-brand-500 transition-colors">Learn</a>
+
+        <!-- Dark mode toggle -->
+        <button id="theme-toggle" class="p-2 rounded-lg text-charcoal-500 dark:text-charcoal-400 hover:bg-charcoal-100 dark:hover:bg-charcoal-800 transition-colors" aria-label="Toggle dark mode">
+          <svg id="sun-icon" class="w-5 h-5 hidden dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" /></svg>
+          <svg id="moon-icon" class="w-5 h-5 block dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" /></svg>
+        </button>
+
+        <a href="#tools" class="inline-flex items-center px-4 py-2 text-sm font-semibold text-charcoal-50 bg-brand-600 rounded-lg hover:bg-brand-700 transition-colors">
+          Get Started
+        </a>
+      </div>
+
+      <div class="flex items-center gap-2 md:hidden">
+        <!-- Dark mode toggle mobile -->
+        <button id="theme-toggle-mobile" class="p-2 rounded-lg text-charcoal-500 dark:text-charcoal-400 hover:bg-charcoal-100 dark:hover:bg-charcoal-800 transition-colors" aria-label="Toggle dark mode">
+          <svg class="w-5 h-5 hidden dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" /></svg>
+          <svg class="w-5 h-5 block dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" /></svg>
+        </button>
+
+        <button id="mobile-menu-btn" class="p-2 text-charcoal-600 dark:text-charcoal-300 hover:text-brand-500" aria-label="Toggle menu">
+          <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="mobile-menu" class="hidden md:hidden border-t border-charcoal-200/40 dark:border-charcoal-700/40 bg-surface-50 dark:bg-charcoal-950 transition-colors">
+    <div class="px-4 py-4 space-y-3">
+      <a href="#tools" class="block text-sm font-medium text-charcoal-600 dark:text-charcoal-300 hover:text-brand-500">Tools</a>
+      <a href="#community" class="block text-sm font-medium text-charcoal-600 dark:text-charcoal-300 hover:text-brand-500">Community</a>
+      <a href="#education" class="block text-sm font-medium text-charcoal-600 dark:text-charcoal-300 hover:text-brand-500">Learn</a>
+      <a href="#tools" class="block text-center px-4 py-2 text-sm font-semibold text-charcoal-50 bg-brand-600 rounded-lg hover:bg-brand-700">
+        Get Started
+      </a>
+    </div>
+  </div>
+</nav>
+
+<script>
+  function toggleTheme() {
+    const html = document.documentElement;
+    html.classList.toggle('dark');
+    localStorage.setItem('theme', html.classList.contains('dark') ? 'dark' : 'light');
+  }
+  document.getElementById('theme-toggle')?.addEventListener('click', toggleTheme);
+  document.getElementById('theme-toggle-mobile')?.addEventListener('click', toggleTheme);
+
+  const btn = document.getElementById('mobile-menu-btn');
+  const menu = document.getElementById('mobile-menu');
+  btn?.addEventListener('click', () => {
+    menu?.classList.toggle('hidden');
+  });
+  menu?.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => menu?.classList.add('hidden'));
+  });
+</script>

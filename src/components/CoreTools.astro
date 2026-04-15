@@ -1,0 +1,197 @@
+---
+const tools = [
+  {
+    id: 'pricely',
+    badge: 'Pricing',
+    color: 'emerald',
+    bgFrom: 'from-emerald-50',
+    bgTo: 'to-green-50',
+    iconBg: 'bg-emerald-100',
+    iconColor: 'text-emerald-600',
+    badgeBg: 'bg-emerald-100',
+    badgeText: 'text-emerald-700',
+    icon: `<svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818l.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>`,
+    name: 'Pricely',
+    headline: 'Pricing Made Simple',
+    description: 'Create fast, accurate quotes with reusable pricing profiles built for screen printing, DTF, embroidery, and more. Stop guessing and start pricing with confidence.',
+    features: ['Reusable pricing profiles', 'Multi-decoration support', 'Instant quote generation', 'Margin tracking'],
+    cta: 'Try Pricely',
+    ctaColor: 'bg-emerald-600 hover:bg-emerald-700 shadow-emerald-600/25',
+    url: 'https://pricely.ink',
+    mockup: 'pricing'
+  },
+  {
+    id: 'groupkit',
+    badge: 'Group Orders',
+    color: 'violet',
+    bgFrom: 'from-violet-50',
+    bgTo: 'to-purple-50',
+    iconBg: 'bg-violet-100',
+    iconColor: 'text-violet-600',
+    badgeBg: 'bg-violet-100',
+    badgeText: 'text-violet-700',
+    icon: `<svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 003.74.477m.94-3.197a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 11-6 0 3 3 0 016 0zm6 3a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0zm-13.5 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z" /></svg>`,
+    name: 'GroupKit',
+    headline: 'Group Orders Without the Chaos',
+    description: 'Easily manage team stores, school orders, and bulk group orders. Let customers submit their own sizes and selections without spreadsheets or confusion.',
+    features: ['Self-service size collection', 'Team store pages', 'Automatic size rollups', 'Payment tracking'],
+    cta: 'Use GroupKit',
+    ctaColor: 'bg-violet-600 hover:bg-violet-700 shadow-violet-600/25',
+    url: 'https://getgroupkit.com',
+    mockup: 'group'
+  },
+  {
+    id: 'packed',
+    badge: 'Fulfillment',
+    color: 'sky',
+    bgFrom: 'from-sky-50',
+    bgTo: 'to-blue-50',
+    iconBg: 'bg-sky-100',
+    iconColor: 'text-sky-600',
+    badgeBg: 'bg-sky-100',
+    badgeText: 'text-sky-700',
+    icon: `<svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" /></svg>`,
+    name: 'Packed',
+    headline: 'Pack, Ship, and Notify Like a Pro',
+    description: 'Streamline packing and shipping with label creation, customer notifications, and clean workflows. Designed for print shops, not generic e-commerce.',
+    features: ['Shipping label creation', 'Customer notifications', 'Packing checklists', 'Batch processing'],
+    cta: 'Get Started with Packed',
+    ctaColor: 'bg-sky-600 hover:bg-sky-700 shadow-sky-600/25',
+    url: 'https://packed.ink',
+    mockup: 'shipping'
+  }
+];
+---
+
+<section id="tools" class="py-20 sm:py-28 bg-surface-50 dark:bg-charcoal-950 transition-colors duration-300">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="max-w-3xl mx-auto text-center mb-16">
+      <p class="text-sm font-semibold text-brand-500 uppercase tracking-wide mb-3">Core Tools</p>
+      <h2 class="text-3xl sm:text-4xl font-extrabold text-charcoal-900 dark:text-charcoal-50 tracking-tight">
+        Your Print Shop Operating Stack
+      </h2>
+      <p class="mt-4 text-lg text-charcoal-500 dark:text-charcoal-400">
+        Everything you need to quote, manage, and ship — purpose-built for screen printers.
+      </p>
+    </div>
+
+    <div class="space-y-16">
+      {tools.map((tool, i) => (
+        <div class:list={[
+          "grid lg:grid-cols-2 gap-10 items-center",
+          i % 2 === 1 && "lg:direction-reverse"
+        ]}>
+          <!-- Info -->
+          <div class:list={[i % 2 === 1 && "lg:order-2"]}>
+            <div class:list={["inline-flex items-center gap-2 px-3 py-1 mb-4 text-xs font-semibold rounded-full", tool.badgeBg, tool.badgeText]}>
+              <Fragment set:html={tool.icon.replace('w-7 h-7', 'w-3.5 h-3.5')} />
+              {tool.badge}
+            </div>
+            <h3 class="text-2xl sm:text-3xl font-extrabold text-charcoal-900 dark:text-charcoal-50 mb-3">{tool.headline}</h3>
+            <p class="text-base text-charcoal-500 dark:text-charcoal-400 leading-relaxed mb-6">{tool.description}</p>
+            <ul class="grid grid-cols-2 gap-3 mb-8">
+              {tool.features.map((f: string) => (
+                <li class="flex items-center gap-2 text-sm text-charcoal-700 dark:text-charcoal-300">
+                  <svg class:list={["w-5 h-5 shrink-0", tool.iconColor]} fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                  {f}
+                </li>
+              ))}
+            </ul>
+            <a href={tool.url} target="_blank" rel="noopener noreferrer" class:list={["inline-flex items-center px-5 py-3 text-sm font-semibold text-charcoal-50 rounded-xl shadow-lg transition-all", tool.ctaColor]}>
+              {tool.cta}
+              <svg class="ml-2 w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
+            </a>
+          </div>
+
+          <!-- Mockup -->
+          <div class:list={[i % 2 === 1 && "lg:order-1"]}>
+            <div class:list={["rounded-2xl p-6 sm:p-8 border border-charcoal-200/40 dark:border-charcoal-700/30 bg-gradient-to-br dark:from-charcoal-800 dark:to-charcoal-900", tool.bgFrom, tool.bgTo]}>
+              {tool.mockup === 'pricing' && (
+                <div class="bg-surface-50 dark:bg-charcoal-800 rounded-xl shadow-sm border border-charcoal-200/40 dark:border-charcoal-700/40 p-5 transition-colors">
+                  <div class="flex items-center justify-between mb-4">
+                    <h4 class="text-sm font-bold text-charcoal-800 dark:text-charcoal-100">New Quote</h4>
+                    <span class="text-xs font-medium px-2 py-1 bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-400 rounded-full">Draft</span>
+                  </div>
+                  <div class="space-y-3">
+                    <div class="flex justify-between text-sm">
+                      <span class="text-charcoal-400">Garment (Gildan 5000)</span>
+                      <span class="font-medium text-charcoal-700 dark:text-charcoal-200">$3.45 × 200</span>
+                    </div>
+                    <div class="flex justify-between text-sm">
+                      <span class="text-charcoal-400">Screen Setup (2 colors)</span>
+                      <span class="font-medium text-charcoal-700 dark:text-charcoal-200">$55.00</span>
+                    </div>
+                    <div class="flex justify-between text-sm">
+                      <span class="text-charcoal-400">Print (front + back)</span>
+                      <span class="font-medium text-charcoal-700 dark:text-charcoal-200">$1.80 × 200</span>
+                    </div>
+                    <div class="border-t border-charcoal-200 dark:border-charcoal-700 pt-3 flex justify-between">
+                      <span class="font-semibold text-charcoal-800 dark:text-charcoal-100">Total</span>
+                      <span class="font-bold text-emerald-600 dark:text-emerald-400 text-lg">$1,105.00</span>
+                    </div>
+                    <div class="flex justify-between text-xs text-charcoal-400">
+                      <span>Per unit cost</span>
+                      <span class="font-medium">$5.53</span>
+                    </div>
+                  </div>
+                </div>
+              )}
+              {tool.mockup === 'group' && (
+                <div class="bg-surface-50 dark:bg-charcoal-800 rounded-xl shadow-sm border border-charcoal-200/40 dark:border-charcoal-700/40 p-5 transition-colors">
+                  <div class="flex items-center justify-between mb-4">
+                    <h4 class="text-sm font-bold text-charcoal-800 dark:text-charcoal-100">Lincoln HS — Spring Tees</h4>
+                    <span class="text-xs font-medium px-2 py-1 bg-violet-100 dark:bg-violet-900/40 text-violet-700 dark:text-violet-400 rounded-full">Collecting</span>
+                  </div>
+                  <div class="mb-4">
+                    <div class="flex justify-between text-xs text-charcoal-400 mb-2">
+                      <span>Responses</span>
+                      <span class="font-medium text-charcoal-800 dark:text-charcoal-100">187 / 240</span>
+                    </div>
+                    <div class="w-full bg-charcoal-100 dark:bg-charcoal-700 rounded-full h-2">
+                      <div class="bg-violet-500 h-2 rounded-full" style="width: 78%"></div>
+                    </div>
+                  </div>
+                  <div class="grid grid-cols-5 gap-2 mb-4">
+                    {['S', 'M', 'L', 'XL', '2XL'].map((size, j) => (
+                      <div class="text-center bg-charcoal-50 dark:bg-charcoal-700 rounded-lg py-2">
+                        <p class="text-xs text-charcoal-400">{size}</p>
+                        <p class="text-sm font-bold text-charcoal-800 dark:text-charcoal-100">{[18, 42, 56, 48, 23][j]}</p>
+                      </div>
+                    ))}
+                  </div>
+                  <div class="flex items-center gap-2 text-xs text-charcoal-400">
+                    <svg class="w-4 h-4 text-green-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                    Auto-collecting sizes via shared link
+                  </div>
+                </div>
+              )}
+              {tool.mockup === 'shipping' && (
+                <div class="bg-surface-50 dark:bg-charcoal-800 rounded-xl shadow-sm border border-charcoal-200/40 dark:border-charcoal-700/40 p-5 transition-colors">
+                  <div class="flex items-center justify-between mb-4">
+                    <h4 class="text-sm font-bold text-charcoal-800 dark:text-charcoal-100">Shipping Queue</h4>
+                    <span class="text-xs font-medium px-2 py-1 bg-sky-100 dark:bg-sky-900/40 text-sky-700 dark:text-sky-400 rounded-full">3 ready</span>
+                  </div>
+                  <div class="space-y-3">
+                    {[
+                      { name: 'Craft Brewery Co', items: '120 tees', status: 'Label Created', statusColor: 'bg-green-100 dark:bg-green-900/40 text-green-700 dark:text-green-400' },
+                      { name: 'Riverdale Fire', items: '48 polos', status: 'Packing', statusColor: 'bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-400' },
+                      { name: 'Summit Athletics', items: '36 hoodies', status: 'Notified', statusColor: 'bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-400' }
+                    ].map((order) => (
+                      <div class="flex items-center justify-between py-2 px-3 bg-charcoal-50 dark:bg-charcoal-700 rounded-lg">
+                        <div>
+                          <p class="text-sm font-medium text-charcoal-800 dark:text-charcoal-100">{order.name}</p>
+                          <p class="text-xs text-charcoal-400">{order.items}</p>
+                        </div>
+                        <span class:list={["text-xs font-medium px-2 py-1 rounded-full", order.statusColor]}>{order.status}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

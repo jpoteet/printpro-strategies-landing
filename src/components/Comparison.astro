@@ -1,0 +1,51 @@
+---
+const rows = [
+  { task: 'Creating a quote', without: 'Spreadsheets, calculators, guesswork', with: 'Reusable pricing profiles in seconds' },
+  { task: 'Collecting group sizes', without: 'Texts, DMs, Google Forms', with: 'Self-service link, auto rollups' },
+  { task: 'Tracking orders', without: 'Sticky notes, email threads', with: 'Central dashboard, status tracking' },
+  { task: 'Shipping & packing', without: 'Manual labels, one at a time', with: 'Batch labels, auto-notifications' },
+  { task: 'Growing your business', without: 'No system, just hustle', with: 'Community, education, proven playbooks' },
+];
+---
+
+<section class="py-20 sm:py-28 bg-surface-50 dark:bg-charcoal-950 transition-colors duration-300">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="max-w-3xl mx-auto text-center mb-12">
+      <p class="text-sm font-semibold text-brand-500 uppercase tracking-wide mb-3">Before vs. After</p>
+      <h2 class="text-3xl sm:text-4xl font-extrabold text-charcoal-900 dark:text-charcoal-50 tracking-tight">
+        The Old Way vs. The PrintPro Way
+      </h2>
+    </div>
+
+    <div class="max-w-4xl mx-auto overflow-x-auto">
+      <table class="w-full text-left">
+        <thead>
+          <tr class="border-b-2 border-charcoal-200 dark:border-charcoal-700">
+            <th class="py-4 pr-4 text-sm font-semibold text-charcoal-400 w-1/4">Task</th>
+            <th class="py-4 px-4 text-sm font-semibold text-red-600 dark:text-red-400 w-[37.5%]">
+              <span class="inline-flex items-center gap-1.5">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+                Without PrintPro
+              </span>
+            </th>
+            <th class="py-4 pl-4 text-sm font-semibold text-brand-600 dark:text-brand-400 w-[37.5%]">
+              <span class="inline-flex items-center gap-1.5">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                With PrintPro
+              </span>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((row) => (
+            <tr class="border-b border-charcoal-200/40 dark:border-charcoal-700/40">
+              <td class="py-4 pr-4 text-sm font-semibold text-charcoal-800 dark:text-charcoal-100">{row.task}</td>
+              <td class="py-4 px-4 text-sm text-charcoal-400">{row.without}</td>
+              <td class="py-4 pl-4 text-sm text-charcoal-800 dark:text-charcoal-100 font-medium">{row.with}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
