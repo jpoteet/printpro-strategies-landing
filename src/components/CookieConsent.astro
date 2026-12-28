@@ -1,0 +1,272 @@
+---
+---
+
+<!-- Cookie Consent Banner -->
+<div
+  id="cookie-banner"
+  class="fixed inset-x-0 bottom-0 z-[100] p-4 sm:p-6 hidden"
+  role="dialog"
+  aria-labelledby="cookie-banner-title"
+  aria-describedby="cookie-banner-desc"
+>
+  <div class="max-w-3xl mx-auto bg-charcoal-900 dark:bg-charcoal-800 border border-charcoal-700/50 rounded-2xl shadow-2xl shadow-charcoal-950/40 p-5 sm:p-6">
+    <div class="sm:flex sm:items-start sm:gap-6">
+      <div class="flex-1">
+        <h2 id="cookie-banner-title" class="text-base font-bold text-charcoal-50 mb-2">
+          We use cookies
+        </h2>
+        <p id="cookie-banner-desc" class="text-sm text-charcoal-300 leading-relaxed">
+          We use cookies to keep the site working and, with your permission, to understand traffic and support marketing. You can accept all, reject non-essential cookies, or customize your choices.
+          Learn more in our <a href="/cookies" class="text-brand-400 hover:text-brand-300 underline underline-offset-2">Cookie Policy</a>.
+        </p>
+      </div>
+      <div class="mt-4 sm:mt-0 flex flex-col sm:flex-col gap-2 sm:min-w-[11.5rem] shrink-0">
+        <button
+          type="button"
+          id="cookie-accept-all"
+          class="inline-flex items-center justify-center px-4 py-2.5 text-sm font-semibold text-charcoal-50 bg-brand-600 rounded-xl hover:bg-brand-500 transition-colors"
+        >
+          Accept All
+        </button>
+        <button
+          type="button"
+          id="cookie-reject"
+          class="inline-flex items-center justify-center px-4 py-2.5 text-sm font-semibold text-charcoal-200 bg-charcoal-700 rounded-xl hover:bg-charcoal-600 transition-colors"
+        >
+          Reject Non-Essential
+        </button>
+        <button
+          type="button"
+          id="cookie-customize"
+          class="inline-flex items-center justify-center px-4 py-2.5 text-sm font-semibold text-brand-400 hover:text-brand-300 transition-colors"
+        >
+          Customize
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Cookie Preferences Modal -->
+<div
+  id="cookie-modal-overlay"
+  class="fixed inset-0 z-[110] bg-charcoal-950/60 backdrop-blur-sm hidden"
+  aria-hidden="true"
+></div>
+<div
+  id="cookie-modal"
+  class="fixed inset-0 z-[120] flex items-end sm:items-center justify-center p-4 hidden"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="cookie-modal-title"
+>
+  <div class="w-full max-w-lg max-h-[90vh] overflow-y-auto bg-surface-50 dark:bg-charcoal-900 border border-charcoal-200/50 dark:border-charcoal-700/50 rounded-2xl shadow-2xl">
+    <div class="sticky top-0 flex items-center justify-between gap-4 px-5 sm:px-6 py-4 bg-surface-50/95 dark:bg-charcoal-900/95 backdrop-blur border-b border-charcoal-200/40 dark:border-charcoal-700/40">
+      <h2 id="cookie-modal-title" class="text-lg font-bold text-charcoal-900 dark:text-charcoal-50">
+        Cookie Preferences
+      </h2>
+      <button
+        type="button"
+        id="cookie-modal-close"
+        class="p-2 rounded-lg text-charcoal-500 hover:text-charcoal-800 dark:hover:text-charcoal-100 hover:bg-charcoal-100 dark:hover:bg-charcoal-800 transition-colors"
+        aria-label="Close cookie preferences"
+      >
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="px-5 sm:px-6 py-5 space-y-5">
+      <p class="text-sm text-charcoal-500 dark:text-charcoal-400 leading-relaxed">
+        Choose which cookies you allow. Strictly necessary cookies stay on so the site can function. You can change these anytime from Cookie Settings in the footer.
+      </p>
+
+      <!-- Strictly Necessary -->
+      <div class="rounded-xl border border-charcoal-200/50 dark:border-charcoal-700/50 p-4">
+        <div class="flex items-start justify-between gap-4">
+          <div>
+            <h3 class="text-sm font-semibold text-charcoal-800 dark:text-charcoal-100">Strictly Necessary</h3>
+            <p class="mt-1 text-xs text-charcoal-500 dark:text-charcoal-400 leading-relaxed">
+              Required for basic site functions like security, consent storage, and remembering your theme preference. Always on.
+            </p>
+          </div>
+          <span class="shrink-0 inline-flex items-center px-2.5 py-1 text-xs font-semibold text-brand-700 dark:text-brand-300 bg-brand-100 dark:bg-brand-900/40 rounded-lg">
+            Always on
+          </span>
+        </div>
+      </div>
+
+      <!-- Analytics -->
+      <div class="rounded-xl border border-charcoal-200/50 dark:border-charcoal-700/50 p-4">
+        <div class="flex items-start justify-between gap-4">
+          <div class="pr-2">
+            <h3 class="text-sm font-semibold text-charcoal-800 dark:text-charcoal-100">Analytics</h3>
+            <p class="mt-1 text-xs text-charcoal-500 dark:text-charcoal-400 leading-relaxed">
+              Helps us understand how people use the site so we can improve it. Loaded through Google Tag Manager when you allow this category.
+            </p>
+          </div>
+          <label class="relative inline-flex items-center cursor-pointer shrink-0 mt-0.5">
+            <input type="checkbox" id="consent-analytics" class="sr-only peer" />
+            <div class="w-11 h-6 bg-charcoal-300 dark:bg-charcoal-600 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-brand-500 rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-brand-600"></div>
+            <span class="sr-only">Enable analytics cookies</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Marketing -->
+      <div class="rounded-xl border border-charcoal-200/50 dark:border-charcoal-700/50 p-4">
+        <div class="flex items-start justify-between gap-4">
+          <div class="pr-2">
+            <h3 class="text-sm font-semibold text-charcoal-800 dark:text-charcoal-100">Marketing</h3>
+            <p class="mt-1 text-xs text-charcoal-500 dark:text-charcoal-400 leading-relaxed">
+              Used for advertising measurement and personalization. Loaded through Google Tag Manager when you allow this category.
+            </p>
+          </div>
+          <label class="relative inline-flex items-center cursor-pointer shrink-0 mt-0.5">
+            <input type="checkbox" id="consent-marketing" class="sr-only peer" />
+            <div class="w-11 h-6 bg-charcoal-300 dark:bg-charcoal-600 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-brand-500 rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-brand-600"></div>
+            <span class="sr-only">Enable marketing cookies</span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div class="sticky bottom-0 flex flex-col sm:flex-row gap-2 px-5 sm:px-6 py-4 bg-surface-50/95 dark:bg-charcoal-900/95 backdrop-blur border-t border-charcoal-200/40 dark:border-charcoal-700/40">
+      <button
+        type="button"
+        id="cookie-save-prefs"
+        class="flex-1 inline-flex items-center justify-center px-4 py-2.5 text-sm font-semibold text-charcoal-50 bg-brand-600 rounded-xl hover:bg-brand-500 transition-colors"
+      >
+        Save Preferences
+      </button>
+      <button
+        type="button"
+        id="cookie-modal-accept-all"
+        class="flex-1 inline-flex items-center justify-center px-4 py-2.5 text-sm font-semibold text-charcoal-700 dark:text-charcoal-200 bg-charcoal-100 dark:bg-charcoal-800 rounded-xl hover:bg-charcoal-200 dark:hover:bg-charcoal-700 transition-colors"
+      >
+        Accept All
+      </button>
+    </div>
+  </div>
+</div>
+
+<script is:inline>
+  (function () {
+    var STORAGE_KEY = 'pps_cookie_consent';
+
+    function getPrefs() {
+      try {
+        var raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return null;
+        return JSON.parse(raw);
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function updateConsent(prefs) {
+      if (typeof gtag === 'function') {
+        gtag('consent', 'update', {
+          ad_storage: prefs.marketing ? 'granted' : 'denied',
+          ad_user_data: prefs.marketing ? 'granted' : 'denied',
+          ad_personalization: prefs.marketing ? 'granted' : 'denied',
+          analytics_storage: prefs.analytics ? 'granted' : 'denied',
+          functionality_storage: 'granted',
+          security_storage: 'granted'
+        });
+      }
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({
+        event: 'cookie_consent_update',
+        cookie_consent_analytics: !!prefs.analytics,
+        cookie_consent_marketing: !!prefs.marketing
+      });
+    }
+
+    function savePrefs(prefs) {
+      var payload = {
+        necessary: true,
+        analytics: !!prefs.analytics,
+        marketing: !!prefs.marketing,
+        updatedAt: new Date().toISOString()
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+      updateConsent(payload);
+      hideBanner();
+      closeModal();
+    }
+
+    var banner = document.getElementById('cookie-banner');
+    var modal = document.getElementById('cookie-modal');
+    var overlay = document.getElementById('cookie-modal-overlay');
+    var analyticsToggle = document.getElementById('consent-analytics');
+    var marketingToggle = document.getElementById('consent-marketing');
+
+    function showBanner() {
+      if (banner) banner.classList.remove('hidden');
+    }
+
+    function hideBanner() {
+      if (banner) banner.classList.add('hidden');
+    }
+
+    function openModal() {
+      var prefs = getPrefs() || { analytics: false, marketing: false };
+      if (analyticsToggle) analyticsToggle.checked = !!prefs.analytics;
+      if (marketingToggle) marketingToggle.checked = !!prefs.marketing;
+      if (overlay) overlay.classList.remove('hidden');
+      if (modal) modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      if (overlay) overlay.classList.add('hidden');
+      if (modal) modal.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('cookie-accept-all')?.addEventListener('click', function () {
+      savePrefs({ analytics: true, marketing: true });
+    });
+
+    document.getElementById('cookie-reject')?.addEventListener('click', function () {
+      savePrefs({ analytics: false, marketing: false });
+    });
+
+    document.getElementById('cookie-customize')?.addEventListener('click', function () {
+      openModal();
+    });
+
+    document.getElementById('cookie-modal-close')?.addEventListener('click', closeModal);
+    overlay?.addEventListener('click', closeModal);
+
+    document.getElementById('cookie-save-prefs')?.addEventListener('click', function () {
+      savePrefs({
+        analytics: !!(analyticsToggle && analyticsToggle.checked),
+        marketing: !!(marketingToggle && marketingToggle.checked)
+      });
+    });
+
+    document.getElementById('cookie-modal-accept-all')?.addEventListener('click', function () {
+      savePrefs({ analytics: true, marketing: true });
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && modal && !modal.classList.contains('hidden')) {
+        closeModal();
+      }
+    });
+
+    document.querySelectorAll('[data-open-cookie-settings]').forEach(function (el) {
+      el.addEventListener('click', function (e) {
+        e.preventDefault();
+        openModal();
+      });
+    });
+
+    if (!getPrefs()) {
+      showBanner();
+    }
+  })();
+</script>
