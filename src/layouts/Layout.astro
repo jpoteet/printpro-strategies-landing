@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import CookieConsent from '../components/CookieConsent.astro';
 
 interface Props {
   title?: string;
@@ -7,9 +8,11 @@ interface Props {
 }
 
 const {
-  title = 'PrintPro Strategies — Run Your Print Shop Like a Real Business',
+  title = 'PrintPro Strategies - Run Your Print Shop Like a Real Business',
   description = 'Tools, systems, and resources built specifically for screen printers who want to simplify operations, price confidently, and grow sustainably.'
 } = Astro.props;
+
+const GTM_ID = 'GTM-TT5BZMXZ';
 ---
 
 <!doctype html>
@@ -32,8 +35,55 @@ const {
         }
       })();
     </script>
+    <!-- Google Consent Mode v2 defaults (must run before GTM) -->
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('consent', 'default', {
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        analytics_storage: 'denied',
+        functionality_storage: 'granted',
+        security_storage: 'granted',
+        wait_for_update: 500
+      });
+      try {
+        var saved = localStorage.getItem('pps_cookie_consent');
+        if (saved) {
+          var prefs = JSON.parse(saved);
+          gtag('consent', 'update', {
+            ad_storage: prefs.marketing ? 'granted' : 'denied',
+            ad_user_data: prefs.marketing ? 'granted' : 'denied',
+            ad_personalization: prefs.marketing ? 'granted' : 'denied',
+            analytics_storage: prefs.analytics ? 'granted' : 'denied',
+            functionality_storage: 'granted',
+            security_storage: 'granted'
+          });
+        }
+      } catch (e) {}
+    </script>
+    <!-- Google Tag Manager -->
+    <script is:inline define:vars={{ GTM_ID }}>
+      (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+      new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+      j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+      'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+      })(window,document,'script','dataLayer',GTM_ID);
+    </script>
   </head>
   <body class="bg-surface-50 dark:bg-charcoal-950 text-charcoal-800 dark:text-charcoal-200 font-sans transition-colors duration-300">
+    <!-- Google Tag Manager (noscript) -->
+    <noscript>
+      <iframe
+        src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}
+        height="0"
+        width="0"
+        style="display:none;visibility:hidden"
+        title="Google Tag Manager"
+      ></iframe>
+    </noscript>
     <slot />
+    <CookieConsent />
   </body>
 </html>

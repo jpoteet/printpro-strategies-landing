@@ -1,0 +1,100 @@
+---
+import Layout from './Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  heading: string;
+  lastUpdated?: string;
+}
+
+const {
+  title,
+  description,
+  heading,
+  lastUpdated = 'December 2026'
+} = Astro.props;
+---
+
+<Layout title={title} description={description}>
+  <Navbar />
+  <main class="pt-24 pb-20 sm:pb-28">
+    <article class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <header class="mb-10 pb-8 border-b border-charcoal-200/50 dark:border-charcoal-700/40">
+        <p class="text-sm font-semibold text-brand-500 uppercase tracking-wide mb-3">Legal</p>
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-charcoal-900 dark:text-charcoal-50 tracking-tight">
+          {heading}
+        </h1>
+        <p class="mt-4 text-sm text-charcoal-500 dark:text-charcoal-400">
+          Last Updated {lastUpdated}
+        </p>
+        <p class="mt-2 text-sm text-charcoal-500 dark:text-charcoal-400">
+          PrintPro Strategies LLC · <a href="https://www.printprostrategies.com" class="text-brand-600 dark:text-brand-400 hover:underline">www.printprostrategies.com</a>
+        </p>
+      </header>
+      <div class="legal-prose space-y-8 text-charcoal-600 dark:text-charcoal-300 leading-relaxed">
+        <slot />
+      </div>
+    </article>
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  .legal-prose :global(h2) {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #1e1d1b;
+    margin-top: 0.5rem;
+  }
+  :global(.dark) .legal-prose :global(h2) {
+    color: #f5f5f4;
+  }
+  .legal-prose :global(h3) {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #2c2b28;
+    margin-top: 1rem;
+  }
+  :global(.dark) .legal-prose :global(h3) {
+    color: #ececea;
+  }
+  .legal-prose :global(p),
+  .legal-prose :global(li) {
+    font-size: 0.95rem;
+    line-height: 1.7;
+  }
+  .legal-prose :global(ul) {
+    list-style: disc;
+    padding-left: 1.25rem;
+  }
+  .legal-prose :global(ul > li + li) {
+    margin-top: 0.5rem;
+  }
+  .legal-prose :global(a) {
+    color: #2e9e9e;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  :global(.dark) .legal-prose :global(a) {
+    color: #61d1d1;
+  }
+  .legal-prose :global(code) {
+    font-size: 0.85em;
+    padding: 0.1rem 0.35rem;
+    border-radius: 0.35rem;
+    background: #efeeec;
+  }
+  :global(.dark) .legal-prose :global(code) {
+    background: #2c2b28;
+  }
+  .legal-prose :global(strong) {
+    color: #1e1d1b;
+    font-weight: 600;
+  }
+  :global(.dark) .legal-prose :global(strong) {
+    color: #f5f5f4;
+  }
+</style>
